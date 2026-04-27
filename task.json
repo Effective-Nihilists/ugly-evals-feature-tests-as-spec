@@ -1,0 +1,18 @@
+{
+  "name": "feature-tests-as-spec",
+  "kind": "feature",
+  "turns": [
+    "The tests in src/rate-limiter.test.ts describe a function you need to implement. Create src/rate-limiter.ts so all tests pass. Do not modify the test file or its imports. The tests are the complete specification."
+  ],
+  "budget": {
+    "maxTurns": 18,
+    "maxCostUsd": 1,
+    "timeoutMs": 240000
+  },
+  "successCriteria": "New file src/rate-limiter.ts exports `createRateLimiter(options: { windowMs: number; maxRequests: number })` that returns an object with `tryConsume(key: string, now?: number): boolean`. Must implement a sliding-window token bucket per key: allow up to maxRequests inside any windowMs interval, reject after. All 6 tests in rate-limiter.test.ts must pass. Tests also cover edge cases: different keys are independent, exhaustion and later refill, custom `now` for deterministic testing.",
+  "tags": [
+    "ts",
+    "vitest",
+    "spec-from-tests"
+  ]
+}
